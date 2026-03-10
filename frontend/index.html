@@ -1,0 +1,866 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoanPro — Fast, Trusted Financing</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- ============================================================ -->
+    <!-- NAVBAR                                                       -->
+    <!-- ============================================================ -->
+    <nav class="navbar" id="main-navbar">
+      <div class="nav-brand" onclick="navigate('home')" style="cursor: pointer">
+        <div class="brand-icon">💎</div>
+        <div class="brand-name">Loan<span>Pro</span></div>
+      </div>
+      <div class="nav-actions" id="nav-actions"></div>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: HOME / LANDING                                         -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-home">
+      <main style="flex: 1; display: flex; align-items: center">
+        <div class="hero">
+          <div class="hero-text">
+            <h1>Smart Loans for <span>Your Goals</span></h1>
+            <p>
+              Access fast, transparent financing tailored to your needs. Apply
+              in minutes, get a decision quickly, and move forward with
+              confidence.
+            </p>
+            <div class="hero-actions">
+              <button
+                class="btn btn-primary btn-lg"
+                onclick="navigate('apply')"
+              >
+                Apply Now →
+              </button>
+              <button
+                class="btn btn-outline btn-lg"
+                onclick="showPage('login')"
+              >
+                Sign In
+              </button>
+            </div>
+          </div>
+          <div class="hero-card">
+            <ul class="feature-list">
+              <li>
+                <div class="feature-icon">⚡</div>
+                <div class="feature-text">
+                  <strong>Quick Processing</strong>
+                  <span>Applications reviewed within 24–48 hours</span>
+                </div>
+              </li>
+              <li>
+                <div class="feature-icon">🔒</div>
+                <div class="feature-text">
+                  <strong>Bank-Grade Security</strong>
+                  <span>Your data is encrypted end-to-end</span>
+                </div>
+              </li>
+              <li>
+                <div class="feature-icon">💬</div>
+                <div class="feature-text">
+                  <strong>Real-Time Status</strong>
+                  <span>Track your application at every stage</span>
+                </div>
+              </li>
+              <li>
+                <div class="feature-icon">🎯</div>
+                <div class="feature-text">
+                  <strong>Flexible Terms</strong>
+                  <span>Loan amounts and durations to suit you</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: LOGIN                                                   -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-login">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <div class="logo-mark">💎</div>
+          <h1>Welcome Back</h1>
+          <p>Sign in to your LoanPro account</p>
+        </div>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input
+              type="email"
+              id="login-email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input
+              type="password"
+              id="login-password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg">
+            Sign In
+          </button>
+        </form>
+
+        <div class="auth-switch">
+          Don't have an account?
+          <a onclick="showPage('register')">Register here</a>
+        </div>
+        <div class="auth-switch" style="margin-top: 10px">
+          <a
+            onclick="showPage('home')"
+            style="color: var(--text-muted); font-size: 0.8rem"
+            >← Back to home</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: REGISTER                                                -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-register">
+      <div class="auth-card" style="max-width: 520px">
+        <div class="auth-logo">
+          <div class="logo-mark">✨</div>
+          <h1>Create Account</h1>
+          <p>Join LoanPro to get started</p>
+        </div>
+
+        <form id="register-form">
+          <!-- Role Selection -->
+          <div class="form-group">
+            <label>Account Type</label>
+            <div class="role-selector">
+              <div class="role-option">
+                <input
+                  type="radio"
+                  name="role"
+                  id="role-user"
+                  value="user"
+                  checked
+                />
+                <label class="role-label" for="role-user">
+                  <span class="role-icon">👤</span>
+                  <span class="role-name">Applicant</span>
+                </label>
+              </div>
+              <div class="role-option">
+                <input type="radio" name="role" id="role-admin" value="admin" />
+                <label class="role-label" for="role-admin">
+                  <span class="role-icon">🛡️</span>
+                  <span class="role-name">Administrator</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-firstname">First Name</label>
+              <input
+                type="text"
+                id="reg-firstname"
+                placeholder="John"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="reg-lastname">Last Name</label>
+              <input type="text" id="reg-lastname" placeholder="Doe" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reg-email">Email Address</label>
+            <input
+              type="email"
+              id="reg-email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="reg-phone">Phone Number</label>
+            <input
+              type="tel"
+              id="reg-phone"
+              placeholder="+234 xxx xxx xxxx"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reg-password">Password</label>
+              <input
+                type="password"
+                id="reg-password"
+                placeholder="Min. 6 characters"
+                required
+                minlength="6"
+              />
+            </div>
+            <div class="form-group">
+              <label for="reg-password2">Confirm Password</label>
+              <input
+                type="password"
+                id="reg-password2"
+                placeholder="Repeat password"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Admin Code (hidden unless admin selected) -->
+          <div class="form-group hidden" id="admin-code-group">
+            <label for="reg-admin-code">Admin Registration Code</label>
+            <input
+              type="text"
+              id="reg-admin-code"
+              placeholder="Enter admin access code"
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg">
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-switch">
+          Already have an account? <a onclick="showPage('login')">Sign in</a>
+        </div>
+        <div class="auth-switch" style="margin-top: 10px">
+          <a
+            onclick="showPage('home')"
+            style="color: var(--text-muted); font-size: 0.8rem"
+            >← Back to home</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: APPLY (Loan Application Form)                          -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-apply">
+      <div class="apply-container">
+        <div class="page-header">
+          <div class="breadcrumb">
+            <span
+              onclick="navigate('home')"
+              style="cursor: pointer; color: var(--gold)"
+              >Home</span
+            >
+            <span>›</span>
+            <span>Loan Application</span>
+          </div>
+          <h2>Loan Application Form</h2>
+          <p>
+            Complete all sections accurately to help us process your application
+            quickly.
+          </p>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="form-progress">
+          <div class="progress-step active">
+            <div class="step-circle">1</div>
+            <span class="step-label">Personal Info</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="progress-step">
+            <div class="step-circle">2</div>
+            <span class="step-label">Employment</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="progress-step">
+            <div class="step-circle">3</div>
+            <span class="step-label">Loan Details</span>
+          </div>
+        </div>
+
+        <form id="loan-application-form" onsubmit="submitLoanForm(event)">
+          <div class="form-card">
+            <!-- ---- STEP 1: Personal Info ---- -->
+            <div class="form-step active" id="step-1">
+              <h3>👤 Personal Information</h3>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="loan-firstname">First Name *</label>
+                  <input
+                    type="text"
+                    id="loan-firstname"
+                    placeholder="John"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="loan-lastname">Last Name *</label>
+                  <input
+                    type="text"
+                    id="loan-lastname"
+                    placeholder="Doe"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="loan-email">Email Address *</label>
+                  <input
+                    type="email"
+                    id="loan-email"
+                    placeholder="you@example.com"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="loan-phone">Phone Number *</label>
+                  <input
+                    type="tel"
+                    id="loan-phone"
+                    placeholder="+234 xxx xxx xxxx"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="loan-dob">Date of Birth *</label>
+                  <input type="date" id="loan-dob" required />
+                </div>
+                <div class="form-group">
+                  <label for="loan-national-id">National ID / BVN *</label>
+                  <input
+                    type="text"
+                    id="loan-national-id"
+                    placeholder="xxxxxxxxxx"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="loan-address">Home Address *</label>
+                <input
+                  type="text"
+                  id="loan-address"
+                  placeholder="12 Adeola Odeku Street"
+                  required
+                />
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="loan-city">City *</label>
+                  <input
+                    type="text"
+                    id="loan-city"
+                    placeholder="Lagos"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="loan-state">State *</label>
+                  <input
+                    type="text"
+                    id="loan-state"
+                    placeholder="Lagos State"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- ---- STEP 2: Employment ---- -->
+            <div class="form-step" id="step-2">
+              <h3>💼 Employment Information</h3>
+
+              <div class="form-group">
+                <label for="loan-employment-status">Employment Status *</label>
+                <select id="loan-employment-status" required>
+                  <option value="">— Select —</option>
+                  <option value="employed">Employed (Full-time)</option>
+                  <option value="self-employed">
+                    Self-Employed / Business Owner
+                  </option>
+                  <option value="unemployed">Currently Unemployed</option>
+                  <option value="retired">Retired</option>
+                  <option value="student">Student</option>
+                </select>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="loan-employer">Employer Name</label>
+                  <input
+                    type="text"
+                    id="loan-employer"
+                    placeholder="Company Ltd"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="loan-job-title">Job Title / Role</label>
+                  <input
+                    type="text"
+                    id="loan-job-title"
+                    placeholder="Software Engineer"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="loan-income">Monthly Income (₦) *</label>
+                  <input
+                    type="number"
+                    id="loan-income"
+                    placeholder="250000"
+                    min="0"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="loan-emp-years">Years at Current Job</label>
+                  <input
+                    type="number"
+                    id="loan-emp-years"
+                    placeholder="3"
+                    min="0"
+                    max="50"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <!-- ---- STEP 3: Loan Details ---- -->
+            <div class="form-step" id="step-3">
+              <h3>💰 Loan Details</h3>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="loan-amount">Loan Amount (₦) *</label>
+                  <input
+                    type="number"
+                    id="loan-amount"
+                    placeholder="500000"
+                    min="1000"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="loan-duration">Repayment Duration *</label>
+                  <select id="loan-duration" required>
+                    <option value="">— Select months —</option>
+                    <option value="3">3 months</option>
+                    <option value="6">6 months</option>
+                    <option value="12">12 months</option>
+                    <option value="18">18 months</option>
+                    <option value="24">24 months</option>
+                    <option value="36">36 months</option>
+                    <option value="48">48 months</option>
+                    <option value="60">60 months</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="loan-purpose">Loan Purpose *</label>
+                <select id="loan-purpose" required>
+                  <option value="">— Select purpose —</option>
+                  <option value="personal">Personal Use</option>
+                  <option value="business">Business / Investment</option>
+                  <option value="education">Education</option>
+                  <option value="medical">Medical / Health</option>
+                  <option value="home_improvement">Home Improvement</option>
+                  <option value="debt_consolidation">Debt Consolidation</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="loan-collateral">Collateral (if any)</label>
+                <input
+                  type="text"
+                  id="loan-collateral"
+                  placeholder="e.g. Land title, Vehicle, etc."
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="loan-notes">Additional Information</label>
+                <textarea
+                  id="loan-notes"
+                  placeholder="Any additional information to support your application..."
+                ></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Navigation -->
+          <div class="form-nav">
+            <button
+              type="button"
+              class="btn btn-outline hidden"
+              id="loan-prev-btn"
+              onclick="loanStepPrev()"
+            >
+              ← Previous
+            </button>
+            <div></div>
+            <button
+              type="button"
+              class="btn btn-primary"
+              id="loan-next-btn"
+              onclick="loanStepNext()"
+            >
+              Next Step →
+            </button>
+            <button
+              type="submit"
+              class="btn btn-primary hidden"
+              id="loan-submit-btn"
+            >
+              Submit Application ✓
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: MY LOANS                                                -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-my-loans">
+      <div class="loans-container">
+        <div class="page-header">
+          <div class="breadcrumb">
+            <span
+              onclick="navigate('home')"
+              style="cursor: pointer; color: var(--gold)"
+              >Home</span
+            >
+            <span>›</span>
+            <span>My Applications</span>
+          </div>
+          <h2>My Loan Applications</h2>
+          <p>Track the status of all your submitted loan applications.</p>
+        </div>
+
+        <div style="margin-bottom: 20px">
+          <button class="btn btn-primary" onclick="navigate('apply')">
+            + New Application
+          </button>
+        </div>
+
+        <div id="my-loans-list">
+          <div class="empty-state">
+            <span
+              class="loader"
+              style="
+                margin: 0 auto;
+                border-color: rgba(0, 0, 0, 0.1);
+                border-top-color: var(--gold);
+              "
+            ></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- PAGE: ADMIN DASHBOARD                                         -->
+    <!-- ============================================================ -->
+    <div class="page" id="page-admin">
+      <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+          <div class="sidebar-section">
+            <div class="sidebar-label">Navigation</div>
+            <div class="sidebar-link active" onclick="loadAdminLoans()">
+              <span class="icon">📋</span> All Applications
+            </div>
+            <div
+              class="sidebar-link"
+              onclick="
+                filterByStatus('pending', this);
+                document
+                  .querySelectorAll('.sidebar-link')
+                  .forEach((l) => l.classList.remove('active'));
+                this.classList.add('active');
+              "
+            >
+              <span class="icon">⏳</span> Pending
+            </div>
+            <div
+              class="sidebar-link"
+              onclick="
+                filterByStatus('approved', this);
+                document
+                  .querySelectorAll('.sidebar-link')
+                  .forEach((l) => l.classList.remove('active'));
+                this.classList.add('active');
+              "
+            >
+              <span class="icon">✅</span> Approved
+            </div>
+            <div
+              class="sidebar-link"
+              onclick="
+                filterByStatus('rejected', this);
+                document
+                  .querySelectorAll('.sidebar-link')
+                  .forEach((l) => l.classList.remove('active'));
+                this.classList.add('active');
+              "
+            >
+              <span class="icon">❌</span> Rejected
+            </div>
+          </div>
+          <div
+            class="sidebar-section"
+            style="
+              margin-top: 20px;
+              padding-top: 20px;
+              border-top: 1px solid rgba(255, 255, 255, 0.06);
+            "
+          >
+            <div class="sidebar-label">Account</div>
+            <div class="sidebar-link" onclick="logout()">
+              <span class="icon">🚪</span> Sign Out
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+          <!-- Header -->
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: flex-start;
+              margin-bottom: 32px;
+              flex-wrap: wrap;
+              gap: 16px;
+            "
+          >
+            <div>
+              <h2
+                style="
+                  font-size: 1.8rem;
+                  color: var(--navy);
+                  margin-bottom: 4px;
+                "
+              >
+                Admin Dashboard
+              </h2>
+              <p style="color: var(--text-muted); font-size: 0.88rem">
+                Review and manage all loan applications
+              </p>
+            </div>
+            <button class="btn btn-primary" onclick="loadAdminLoans()">
+              ↻ Refresh
+            </button>
+          </div>
+
+          <!-- Stats -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon gold">📊</div>
+              <div class="stat-value" id="stat-total">—</div>
+              <div class="stat-label">Total Applications</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon orange">⏳</div>
+              <div class="stat-value" id="stat-pending">—</div>
+              <div class="stat-label">Pending Review</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green">✅</div>
+              <div class="stat-value" id="stat-approved">—</div>
+              <div class="stat-label">Approved</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon red">❌</div>
+              <div class="stat-value" id="stat-rejected">—</div>
+              <div class="stat-label">Rejected</div>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="filter-bar">
+            <div style="display: flex; align-items: center; gap: 8px">
+              <label>Status:</label>
+              <div class="status-tabs">
+                <button
+                  class="status-tab active all"
+                  onclick="filterByStatus('all', this)"
+                >
+                  All
+                </button>
+                <button
+                  class="status-tab"
+                  onclick="filterByStatus('pending', this)"
+                >
+                  Pending
+                </button>
+                <button
+                  class="status-tab"
+                  onclick="filterByStatus('approved', this)"
+                >
+                  Approved
+                </button>
+                <button
+                  class="status-tab"
+                  onclick="filterByStatus('rejected', this)"
+                >
+                  Rejected
+                </button>
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                flex-wrap: wrap;
+                flex: 1;
+              "
+            >
+              <label>From:</label>
+              <input
+                type="date"
+                id="filter-start"
+                style="flex: none; width: auto"
+              />
+              <label>To:</label>
+              <input
+                type="date"
+                id="filter-end"
+                style="flex: none; width: auto"
+              />
+              <button
+                class="btn btn-primary btn-sm"
+                onclick="applyDateFilter()"
+              >
+                Filter
+              </button>
+              <button class="btn btn-ghost btn-sm" onclick="clearDateFilter()">
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="applications-table-wrap">
+            <div class="table-header">
+              <h3>Loan Applications</h3>
+              <span
+                id="admin-loans-count"
+                style="font-size: 0.82rem; color: var(--text-muted)"
+              ></span>
+            </div>
+            <div style="overflow-x: auto">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Applicant</th>
+                    <th>Amount</th>
+                    <th>Purpose</th>
+                    <th>Duration</th>
+                    <th>Date Applied</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-loans-tbody">
+                  <tr>
+                    <td
+                      colspan="7"
+                      style="
+                        text-align: center;
+                        padding: 40px;
+                        color: var(--text-muted);
+                      "
+                    >
+                      Loading...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- MODAL: Loan Detail                                            -->
+    <!-- ============================================================ -->
+    <div
+      class="modal-overlay"
+      id="loan-detail-modal"
+      onclick="if (event.target === this) closeModal('loan-detail-modal');"
+    >
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="modal-loan-title">Loan Application</h3>
+          <button class="modal-close" onclick="closeModal('loan-detail-modal')">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body" id="modal-loan-body"></div>
+        <div class="modal-footer" id="modal-loan-footer"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- TOAST CONTAINER                                               -->
+    <!-- ============================================================ -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ============================================================ -->
+    <!-- SCRIPTS                                                       -->
+    <!-- ============================================================ -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/loans.js"></script>
+    <script src="js/admin.js"></script>
+    <script>
+      // Bootstrap the app
+      document.addEventListener("DOMContentLoaded", () => {
+        initAuth();
+        renderNavbar();
+
+        // Show appropriate landing page
+        if (isLoggedIn()) {
+          if (isAdmin()) navigate("admin");
+          else navigate("my-loans");
+        } else {
+          showPage("home");
+        }
+      });
+    </script>
+  </body>
+</html>
