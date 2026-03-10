@@ -56,10 +56,10 @@ Edit `.env` with your values:
 
 ```env
 PORT=5000
-MONGODB_URI=mongodb://localhost:27017/loanapp
+MONGODB_URI=mongodb://localhost:27017/loanapplication
 JWT_SECRET=change_this_to_a_long_random_string
 JWT_EXPIRES_IN=7d
-ADMIN_REGISTRATION_CODE=ADMIN2024
+ADMIN_REGISTRATION_CODE=your_admin_code
 ```
 
 Start the server:
