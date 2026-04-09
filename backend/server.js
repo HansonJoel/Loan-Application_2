@@ -39,12 +39,17 @@ const PORT = process.env.PORT || 5000;
 const MONGO_URI =
   process.env.MONGODB_URI || "mongodb://localhost:27017/loanapp";
 
+if (!MONGO_URI) {
+  console.error("❌ MONGODB_URI is not defined");
+  process.exit(1);
+}
+
 mongoose
   .connect(MONGO_URI)
   .then(() => {
     console.log("✅ Connected to MongoDB");
     app.listen(PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${PORT}`);
+      console.log(`🚀 Server running on port ${PORT}`);
     });
   })
   .catch((err) => {
